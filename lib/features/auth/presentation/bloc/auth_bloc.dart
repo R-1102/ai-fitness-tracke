@@ -13,10 +13,9 @@ part 'auth_state.dart';
 /// Monitors Firebase auth state and the user's profile to decide the app's
 /// top-level route: Welcome, Profile Setup, or Home.
 ///
-/// Form operations (sign-in, sign-up, profile save) are handled by screens
-/// using repositories from DI, following the official flutter_bloc login
-/// pattern. The auth stream automatically updates this BLoC after those
-/// operations succeed.
+/// Form operations (sign-in, sign-up, profile save) are handled by dedicated
+/// cubits (LoginCubit, SignUpCubit, ProfileFormCubit). The auth stream
+/// automatically updates this BLoC after those operations succeed.
 class AuthBloc extends Bloc<AuthEvent, AuthState> {
   AuthBloc({
     required AuthRepository authRepository,

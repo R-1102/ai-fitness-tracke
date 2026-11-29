@@ -34,7 +34,7 @@ lib/
     │   ├── data/                  # AuthRepositoryImpl (Firebase Auth)
     │   ├── domain/                # AuthRepository (abstract), SignUpUseCase
     │   └── presentation/
-    │       ├── bloc/              # AuthBloc, AuthEvent, AuthState
+    │       ├── bloc/              # AuthBloc, LoginCubit, SignUpCubit
     │       └── screens/           # AuthGate, Welcome, Login, Signup, ProfileSetup
     ├── workout/
     │   ├── data/
@@ -45,18 +45,24 @@ lib/
     │   ├── domain/
     │   │   ├── entities/          # Exercise, WorkoutSession, WorkoutStats
     │   │   └── repositories/      # WorkoutRepository (abstract)
-    │   └── presentation/screens/  # Workouts, ExerciseDetail, LiveWorkout, Summary
+    │   └── presentation/
+    │       ├── bloc/              # LiveWorkoutBloc (camera, ML, engine, voice)
+    │       └── screens/           # Workouts, ExerciseDetail, LiveWorkout, Summary
     ├── profile/
     │   ├── data/                  # ProfileRepositoryImpl (Firestore)
     │   ├── domain/
     │   │   ├── entities/          # UserProfile, Gender enum
     │   │   ├── repositories/      # ProfileRepository (abstract)
     │   │   └── usecases/          # DeleteAccountUseCase
-    │   └── presentation/screens/  # ProfileScreen, EditProfileScreen
+    │   └── presentation/
+    │       ├── bloc/              # ProfileFormCubit, ProfileActionsCubit
+    │       └── screens/           # ProfileScreen, EditProfileScreen
     ├── progress/
     │   └── presentation/screens/  # ProgressScreen (stats, heatmap, history)
     └── home/
-        └── presentation/screens/  # HomeShell (AppNavBar), HomeScreen (dashboard)
+        └── presentation/
+            ├── bloc/              # SessionsCubit (workout history stream)
+            └── screens/           # HomeShell (AppNavBar), HomeScreen (dashboard)
 ```
 
 Each feature has up to three layers:
@@ -125,6 +131,13 @@ python tools/convert_models.py          # Keras .h5 → JSON + test fixtures
 - **Models**: Entities are immutable with `copyWith`, `fromMap`, `toMap`.
   Firestore serialization lives in the Data layer (or entity `toMap`/`fromMap`
   for simple cases).
+- **BLoCs/Cubits**: Each feature provides its own BLoC or Cubit for state
+  management. Complex state machines use Bloc with events (LiveWorkoutBloc).
+  Simple form/action flows use Cubit (LoginCubit, SignUpCubit,
+  ProfileFormCubit, ProfileActionsCubit, SessionsCubit). Screens are split
+  into an outer StatelessWidget (provides BlocProvider) and an inner view
+  widget (uses BlocBuilder/BlocListener). Screens never call repositories
+  directly — all side effects go through BLoCs/Cubits.
 - **Testing**: ML pipeline has unit tests (pose_classifier, workout_engine).
   AuthBloc has unit tests with mocktail + bloc_test.
   BLoC tests mock repositories. Widget tests use `BlocProvider` with mock BLoCs.
