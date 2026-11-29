@@ -24,10 +24,22 @@ dependencies:
   # Spoken rep counts and form cues ("Voice coaching")
   flutter_tts: ^4.2.0
 
+  # State management (MVI / BLoC pattern)
+  flutter_bloc: ^9.1.0
+  equatable: ^2.0.7
+
+  # Dependency injection
+  get_it: ^8.0.3
+
+  # Network status (offline support)
+  connectivity_plus: ^6.1.4
+
 dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^5.0.0
+  bloc_test: ^10.0.1
+  mocktail: ^1.0.4
 
 flutter:
   uses-material-design: true

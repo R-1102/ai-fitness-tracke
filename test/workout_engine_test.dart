@@ -1,6 +1,6 @@
-import 'package:fitness_tracker/ml/form_analyzers.dart';
-import 'package:fitness_tracker/ml/pose_frame.dart';
-import 'package:fitness_tracker/ml/workout_engine.dart';
+import 'package:fitness_tracker/features/workout/data/ml/form_analyzers.dart';
+import 'package:fitness_tracker/features/workout/data/ml/pose_frame.dart';
+import 'package:fitness_tracker/features/workout/data/ml/workout_engine.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 const up = [0.9, 0.1];

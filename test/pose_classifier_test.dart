@@ -1,8 +1,8 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:fitness_tracker/ml/pose_classifier.dart';
-import 'package:fitness_tracker/ml/pose_frame.dart';
+import 'package:fitness_tracker/features/workout/data/ml/pose_classifier.dart';
+import 'package:fitness_tracker/features/workout/data/ml/pose_frame.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// Verifies the pure-Dart network gives the same output as the original Keras
